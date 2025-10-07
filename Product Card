@@ -1,0 +1,78 @@
+selector{
+height:580px;
+display: flex;
+}
+/*Show/Hide CSS*/
+selector .hide-first{
+display: none;
+}
+selector:hover .hide-first{
+display: flex;
+}
+selector:hover .hide-later{
+display: none;
+}
+selector {
+transition: background 0.5s ease-in-out;
+}
+selector:hover {
+background: #fdf5e6 !important;
+}
+/*Image Transform*/
+selector h2{
+transition: ease .5s;
+}
+selector:hover h2{
+transform: translate(-30px, -160px);
+}
+selector img{
+transition: ease .5s;
+}
+selector:hover img{
+transform: translate(-20px, -180px) rotate(-25deg) scale(0.9);
+}
+/*Mobile Hover*/
+@media (max-width: 767px){
+selector:hover img{
+transform: translate(-20px, 0px) rotate(-10deg) scale(1);
+}
+selector{
+margin: 50px 10px;
+}
+}
+
+Code at 08:23 (For main container)
+
+.image-gallery {
+display: none;
+}
+#margherita{
+display: block;
+}
+#classic{
+display: block;
+}
+
+#espresso{
+display: block;
+}
+
+
+HTML Code at 08:57 (For overall functionality)
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+var $jq = jQuery;
+$jq(document).ready(function(){
+$jq('[data-display]').on('click', function(){
+var targetDiv = $jq(this).attr('data-display');
+var $card = $jq(this).closest('.product-card'); // Scope to the specific product card
+
+// Hide all galleries within this specific card only
+$card.find('.image-gallery').hide();
+
+// Show the target div within the specific card
+$card.find('#' + targetDiv).show();
+});
+});
+</script>
